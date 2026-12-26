@@ -1,33 +1,38 @@
-Media Smart Archive
+# MediaFlow AI (미디어플로우 AI)
 
-An open-source project for organizing and managing digital media assets.
+흩어진 미디어 소스를 프로젝트 맥락으로 연결하는 AI 아카이브.
 
-Overview
+사진·영상·문서·링크를 올리면 AI가 과목·프로젝트·태그·요약을 제안하고,
+사용자가 확인해 최종 분류를 확정합니다. 확실하지 않은 항목은 "확인 필요"/"분류 불가"로 표시합니다.
 
-Media Smart Archive aims to provide a simple and convenient workspace for managing photos, videos, audio files, and documents in one place.
+## 실행 방법
 
-The project focuses on helping users organize, search, and manage their digital media efficiently.
+```bash
+npm install
+npm run dev     # 개발 서버 (http://localhost:5173)
+npm test        # 핵심 로직 테스트
+npm run build   # 프로덕션 빌드 (dist/)
+```
 
-Planned Features
+## 기능
 
-* Media file organization
-* Folder and tag-based classification
-* Search by filename and metadata
-* Media information and preview
-* AI-assisted metadata extraction
-* Automatic content categorization
+- 업로드: 드래그앤드롭, 파일 선택, 링크 추가, 중복 감지
+- 대시보드: 전체/확인 필요/폴더/태그 현황, 종류별 현황, 최근 항목
+- 라이브러리: 종류·폴더 필터, 정렬, 태그 필터
+- 폴더·태그 정리, 상세 화면에서 수정
+- 검색: 파일명·메타데이터 일반 검색 + 선택형 AI 검색(켜고 끄기 가능)
+- 미리보기: 이미지·영상·오디오·PDF·링크, 메타데이터와 AI 신뢰도 표시
+- AI 분류: 키 없이 규칙 기반 동작, 설정에서 API 키 입력 시 실제 AI(OpenAI 호환) 호출
+- 반응형, 키보드 접근성, 오류 안내
 
-Project Goals
+## 데이터 저장
 
-* Create an intuitive media management experience.
-* Make digital assets easier to find and organize.
-* Explore practical applications of AI in media management.
-* Build an open-source platform that welcomes community contributions.
+백엔드 없이 브라우저에만 저장됩니다. 파일 본문은 IndexedDB, 메타데이터와 설정은 localStorage.
+API 키를 입력한 경우에만 파일명·메타데이터가 지정한 AI 엔드포인트로 전송됩니다.
 
-Development Status
+## 문서
 
-This project is currently in its early planning stage. Features will be developed and improved incrementally.
-
-License
-
-MIT License
+- [요구사항](docs/REQUIREMENTS.md)
+- [기술 스택·UI 설계](docs/TECH-STACK.md)
+- [AI 기능 설계](docs/AI.md)
+- [로드맵](ROADMAP.md)
